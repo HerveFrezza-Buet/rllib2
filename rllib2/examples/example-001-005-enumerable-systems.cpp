@@ -22,7 +22,7 @@ struct decay_system {
   using state_type       = double;
   using command_type     = double;
   using observation_type = double;
-  using report_type      = double; // RL system must provide a reward.
+  using report_type      = double; // RL system must provide a reward as a double.
 
   state_type x = 0;
 
@@ -36,7 +36,7 @@ struct decay_system {
 };
 
 
-// From this system, we what to set up a discrete system. Let us
+// From this system, we want to set up a discrete system. Let us
 // consider enumerable state as well as enumerable actions.
 
 #define MAX_X 10.
@@ -68,8 +68,8 @@ struct A_convertor {
 };
 
 using A = rl2::enumerable::set<double, A_convertor::nb_bins, A_convertor>;
-// A is serializable already (into a integer, which is the index). Let
-// us provide a more informative serialization.
+// A is serializable already (into a rl2::enumerable::index with a std::size_t value, which is the index).
+// Let us provide a more informative serialization.
 std::string to_string(A a) {
   switch(static_cast<rl2::enumerable::index>(a).value) {
   case 0: return "none";
@@ -86,7 +86,7 @@ using discrete_decay_system = rl2::enumerable::system<S, S, A, decay_system>;
 #define NB_ACTIONS 10
 
 int main(int argc, char* argv[]) {
-  // First let us set up a decay system, and wrapp around it a discrete one.
+  // First let us set up a decay system, and wrap around it a discrete one.
 
   decay_system           system;
   discrete_decay_system dsystem {system};
@@ -150,7 +150,3 @@ int main(int argc, char* argv[]) {
   
   return 0;
 }
-
-
-
-

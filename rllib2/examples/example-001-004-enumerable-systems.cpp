@@ -77,7 +77,7 @@ static_assert(gdyn::concepts::system<circle>);
 static_assert(gdyn::concepts::transparent_system<transparent_circle>);
 
 
-// This is our discrete systems
+// This is our discrete systems, defined wity STATE, OBSERVATION, COMMAND and SYSTEM
 
 using discrete_circle             = rl2::enumerable::system<discrete::angle, discrete::plane, discrete::angle, circle>;
 using discrete_transparent_circle = rl2::enumerable::system<discrete::angle, discrete::plane, discrete::angle, transparent_circle>;
@@ -91,7 +91,7 @@ int main(int argc, char* argv[]) {
   transparent_circle system;
   discrete_transparent_circle dsystem {system};
 
-  system = continuous::angle(0);
+  system = continuous::angle(0);  // assign a starting state to system
 
   std::cout <<  "| " << std::setw(WIDTH) << "state"
 	    << " | " << std::setw(WIDTH) << "dstate"
@@ -109,6 +109,7 @@ int main(int argc, char* argv[]) {
   bar += std::string("+");
   std::cout << bar << std::endl;
   
+  // loop for double from 0.0 to 359.0
   for(auto cmd
 	: std::views::iota(0)
 	| std::views::transform([](auto x) -> double {return x;})

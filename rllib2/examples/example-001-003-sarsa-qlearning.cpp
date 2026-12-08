@@ -31,7 +31,7 @@ void display_greedy_policy(const QTABLE& Q) {
   for(auto it = weakest_link::S::begin(); it != weakest_link::S::end(); ++it) {
     bool a = static_cast<weakest_link::A::base_type>(rl2::enumerable::algo::argmax<weakest_link::A>(Q(weakest_link::S(it))));
     char c = *it;
-    if(!a) c += 32;
+    if(!a) c += 32;  // set to uppercase
     std::cout << c;
   }
 }
@@ -40,7 +40,7 @@ template<bool is_sarsa, typename MDP, typename QTABLE, typename POLICY, typename
 void train(MDP& environment, QTABLE& q, const POLICY& exploration_policy, Params& params, RANDOM_GENERATOR& gen) {
   auto random_state_generator = rl2::enumerable::uniform_sampler<weakest_link::S>(gen);
   for(unsigned int epoch=0; epoch < params.nb_epochs; ++epoch) {
-    environment = random_state_generator(); // We implement exploring starts.
+    environment = random_state_generator(); // We implement exploring starts by assigning a random 'start' state.
     for(auto transition
 	  : gdyn::views::controller(environment, exploration_policy) 
 	  | gdyn::views::orbit(environment)
@@ -63,6 +63,7 @@ void train(MDP& environment, QTABLE& q, const POLICY& exploration_policy, Params
     // we slowly decrease epsilon. As this is the variable taken by
     // reference (std::cref) when the epsilon greedy policy has been
     // created, this change will modify the policy.
+    // see line 103 in main() of this file.
   }
   display_greedy_policy(q); std::cout << std::endl;
 }

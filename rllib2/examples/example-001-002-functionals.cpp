@@ -85,14 +85,14 @@ int main(int argc, char* argv[]) {
     std::cout << "Tabular quality function:" << std::endl;
     for(auto it = weakest_link::S::begin(); it != weakest_link::S::end(); ++it) {
       weakest_link::S state {it};
-      std::cout << "  f(" << static_cast<weakest_link::S::base_type>(state   )
+      std::cout << "  f(" << static_cast<weakest_link::S::base_type>(state)
 		<< ") = " << static_cast<quality::base_type>        (f(state))
 		<< std::endl;
     }
 
     // We can make f epsilon-noisy (taking here epsilon as a reference
     // with std::cref, so that is can be changed afterwards). It means
-    // that epsilon_f(x) = f(x) with a ration (1-epsilon) of the
+    // that epsilon_f(x) == f(x) with a ratio (1-epsilon) of the
     // epsilon_f(x) calls, and is a random result otherwise.
     double epsilon; // The values will be set later in the loop.
     auto epsilon_f = rl2::enumerable::epsilon_ify(f, std::cref(epsilon), gen);

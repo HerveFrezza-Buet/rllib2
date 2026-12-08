@@ -17,7 +17,7 @@ int main(int argc, char* argv[]) {
   auto environment = weakest_link::make(gen,
 					.75,   // Probability of answering correctly.
 					true); // true <=> display the reward table.
-  environment = 'A';
+  environment = 'A';  // set the state of the system.
   double total_gain = 0;
 
   // The call rl2::enumerable::uniform_sampler<weakest_link::A>(gen)
