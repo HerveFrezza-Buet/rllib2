@@ -36,12 +36,12 @@ namespace rl2 {
 	constexpr static std::size_t dim = MU::dim;
 
 	// std::ranges::const_*_t available in C++-23
-	// std::ranges::const_iterator_t<X> start;
-	// std::ranges::const_sentinel_t<X> stop;
+	std::ranges::const_iterator_t<X> start;
+	std::ranges::const_sentinel_t<X> stop;
 
 	// C++20 workaround
-	decltype(std::ranges::cbegin(std::declval<X&>())) start;
-	decltype(std::ranges::cend(std::declval<X&>()))   stop;
+	// decltype(std::ranges::cbegin(std::declval<X&>())) start;
+	// decltype(std::ranges::cend(std::declval<X&>()))   stop;
 	
 	wrapper(const X& x) : start(x.begin()), stop(x.end()) {}
 	auto begin() const {return start;}
