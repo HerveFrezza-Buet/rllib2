@@ -29,7 +29,7 @@ int main(int argc, char* argv[]) {
     std::fill(values_table.begin(), values_table.end(), 0.);
     
     auto V = rl2::enumerable::make_tabular<weakest_link::S>(values_table.begin());
-    const auto& constV {V}; // The same as V, but read-only.
+    const auto& constV {V}; // The same as V, but provides a read-only view on values_table.
 
     // We can use V(s) to read/write the table.
     weakest_link::S sA {'A'};
@@ -60,7 +60,7 @@ int main(int argc, char* argv[]) {
     std::fill(values_table.begin(), values_table.end(), 0.);
 
     auto Q = rl2::enumerable::make_two_args_tabular<weakest_link::S, weakest_link::A>(values_table.begin());
-    const auto& constQ {Q}; // The same as V, but read-only.
+    const auto& constQ {Q}; // The same as Q, but provides a read_only view on values_table.
 
     weakest_link::SA sAT {std::make_pair('A', true)};
     weakest_link::SA sAF {std::make_pair('A', false)};
@@ -107,9 +107,5 @@ int main(int argc, char* argv[]) {
     // constQG(true) = 10; // This does not compile.
   }
 
-  
-
-  
-  
   return 0;
 }
