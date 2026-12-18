@@ -18,6 +18,7 @@ limitations under the License.
 
 #pragma once
 
+
 #include <rllib2Index.hpp>
 #include <rllib2Transition.hpp>
 #include <rllib2Functional.hpp>
@@ -123,6 +124,33 @@ namespace rl2 {
 	  } while(delta > epsilon);
 	}
 
+	
+	template<concepts::enumerable::finite S,
+		 concepts::enumerable::finite A,
+		 concepts::transition_distribution<S, A> T,
+		 concepts::reward_function<S, A> R,
+		 concepts::policy<S, A> POLICY,
+		 concepts::assignable_function<S, double> V>
+	void policy_evaluation(V& v, const T& t, const R& r, const POLICY& pi, double gamma, double epsilon, std::size_t max_iter) {
+	  double delta = epsilon;
+
+	  for( std::size_t count = 0; delta > epsilon and count < max_iter; ++count) {
+	    delta = 0;
+	    for(auto s_it = S::begin(); s_it != S::end(); ++s_it) {
+	      auto s = *s_it;
+	      double value = v(s);
+	      auto a = pi(s);
+	      double new_value = 0;
+	      for(auto ss_it = S::begin(); ss_it != S::end(); ++ss_it) {
+		auto ss = *ss_it;
+		new_value += t(s, a, ss) * (r(s, a, ss) + gamma * v(ss));
+	      }
+	      v(s) = new_value;
+	      delta = std::max(delta, std::fabs(value - new_value));
+	    }
+	  }
+	}
+
 	template<concepts::enumerable::finite S,
 		 concepts::enumerable::finite A,
 		 concepts::transition_distribution<S, A> T,
@@ -156,6 +184,34 @@ namespace rl2 {
 		 concepts::enumerable::finite A,
 		 concepts::transition_distribution<S, A> T,
 		 concepts::reward_function<S, A> R,
+		 concepts::assignable_function<S, double> V>
+	void value_iteration(V& v, const T& t, const R& r, double gamma, double epsilon, std::size_t max_iter) {
+	  double delta;
+	  for(std::size_t count = 0; delta > epsilon and count < max_iter; ++count) {
+	    delta = 0;
+	    for(auto s_it = S::begin(); s_it != S::end(); ++s_it) {
+	      auto s = *s_it;
+	      double value = v(s);
+	      double new_value = std::numeric_limits<double>::lowest();
+	      for(auto a_it = A::begin(); a_it != A::end(); ++a_it) {
+		double sub_sum = 0;
+		auto a = *a_it;
+		for(auto ss_it = S::begin(); ss_it != S::end(); ++ss_it) {
+		  auto ss = *ss_it;
+		  sub_sum += t(s, a, ss) * (r(s, a, ss) + gamma * v(ss));
+		}
+		if(sub_sum > new_value) new_value = sub_sum;
+	      }
+	      v(s) = new_value;
+	      delta = std::max(delta, std::fabs(value - new_value));
+	    }
+	  }
+	}
+	
+	template<concepts::enumerable::finite S,
+		 concepts::enumerable::finite A,
+		 concepts::transition_distribution<S, A> T,
+		 concepts::reward_function<S, A> R,
 		 concepts::assignable_function<S, A> POLICY,
 		 concepts::assignable_function<S, double> V>
 	void policy_iteration(POLICY& pi, V& v, const T& t, const R& r, double gamma, double epsilon) {
@@ -179,6 +235,33 @@ namespace rl2 {
 	  }
 	}
 	
+	template<concepts::enumerable::finite S,
+		 concepts::enumerable::finite A,
+		 concepts::transition_distribution<S, A> T,
+		 concepts::reward_function<S, A> R,
+		 concepts::assignable_function<S, A> POLICY,
+		 concepts::assignable_function<S, double> V>
+	void policy_iteration(POLICY& pi, V& v, const T& t, const R& r, double gamma, double epsilon,
+			      std::size_t max_policy_iter, std::size_t max_eval_iter) {
+	  
+	  std::array<A, S::size()> p_data;
+	  auto pit = p_data.begin();
+	  auto it = S::begin();
+	  while(it != S::end()) *pit++ = pi(*it++);
+
+	  bool pol_stable = false;
+	  for(std::size_t count = 0; not pol_stable and count < max_policy_iter; ++count) {
+	    policy_evaluation <S, A>(v,  t, r, pi, gamma, epsilon, max_eval_iter);
+	    policy_improvement<S, A>(pi, t, r, v,  gamma);
+	    
+	    pol_stable = true;
+	    for(it = S::begin(), pit = p_data.begin(); it != S::end(); ++it, ++pit) {
+	      auto old_action = *pit;
+	      *pit = pi(it);
+	      if(pol_stable) pol_stable = (old_action == *pit);
+	    }
+	  }
+	}
       }
     }
     
