@@ -61,12 +61,12 @@ int main(int argc, char* argv[]) {
   std::random_device rd;
   std::mt19937 gen(rd());
 
-  double dt = types::dt * DT_FACTOR;
+  double dt = rocket::types::dt * DT_FACTOR;
   std::size_t target_period = std::size_t(TARGET_PERIOD / dt);
 
   // This stores the thrusts associated to each (error, speed)
   // computed previously. We get them from a .dat file.
-  std::array<double, types::S::size()> optimal_thrusts;
+  std::array<double, rocket::types::S::size()> optimal_thrusts;
   
   {
     std::ifstream data {argv[1]};
@@ -77,19 +77,19 @@ int main(int argc, char* argv[]) {
     
     double ignore;
     auto out = optimal_thrusts.begin();
-    for(auto s_it = types::S::begin(); s_it != types::S::end(); ++s_it) 
+    for(auto s_it = rocket::types::S::begin(); s_it != rocket::types::S::end(); ++s_it) 
       data >> ignore >> ignore >> *(out++) >> ignore >> ignore;
   }
 
   
   
   // Let us build up the encapsulations of our rocket.
-  auto params = make_params();
+  auto params = rocket::make_params();
   auto tgt = target(gen, MARGIN, target_period, params);
-  auto rocket = types::base_continuous_system(params);
+  auto rocket = rocket::types::base_continuous_system(params);
 
   // The relative rocket reads the current target from tgt.
-  auto relative_rocket = types::continuous_system(rocket, [&tgt](){return tgt.height;});
+  auto relative_rocket = rocket::types::continuous_system(rocket, [&tgt](){return tgt.height;});
 
   // The controller computes the thrust from height and speed
   // observations. To do so, it uses relative_rocket (that knows the
@@ -98,8 +98,8 @@ int main(int argc, char* argv[]) {
   // discrete states is the index of the thrust value in the
   // optimal_thrust array we have loaded from the previous example.
   auto controller =
-    [&optimal_thrusts, &relative_rocket, dt] (const types::base_continuous_system::observation_type& obs) -> types::base_continuous_system::command_type {
-      types::S current {relative_rocket.convert(obs)};
+    [&optimal_thrusts, &relative_rocket, dt] (const rocket::types::base_continuous_system::observation_type& obs) -> rocket::types::base_continuous_system::command_type {
+      rocket::types::S current {relative_rocket.convert(obs)};
       return {.value = optimal_thrusts[static_cast<rl2::enumerable::index>(current).value], .duration = dt};
     };
 
