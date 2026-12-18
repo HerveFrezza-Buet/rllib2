@@ -175,15 +175,15 @@ void test_nd_gaussian() {
 
     // Let us define our types, based on an std::array behind the scene for storing x and v.
     using pos_speed = std::array<double, 2>;                    // This is X x V, an std::array is used (see next for a non-range type).
-    using mu_type = rl2::nuplet::from<double, 2>;               // This is the radial centers, it must be a nuplet.
-    using rbf = rl2::functional::gaussian<mu_type, pos_speed>;  // This is our RBF functions type. 
+    using gaussian_params_type = rl2::nuplet::from<double, 2>;               // This is the radial centers, it must be a nuplet.
+    using rbf = rl2::functional::gaussian<gaussian_params_type, pos_speed>;  // This is our RBF functions type. 
     using rbf_feature = rl2::features::rbfs<rbf, nb_rbfs>;      // This is our feature type.
     // Nota: nb_rbfs is used as a template parameter, this is why
     // previous constexpr definitions are mandatory.
     
-    mu_type sigmas {sigma_x, sigma_v}; // This is our std_dev in each component.
+    gaussian_params_type sigmas {sigma_x, sigma_v}; // This is our std_dev in each component.
     // This will be used (and thus shared) by all the rbf functions. We compute this once, here.
-    auto gammas_ptr = std::make_shared<mu_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
+    auto gammas_ptr = std::make_shared<gaussian_params_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
 
     // This is as previously
     rbf_feature phi {};
@@ -226,21 +226,21 @@ void test_custom_gaussian() {
     car mine   {"Renault", "Clio",      13000,     0,  80};
 
     // Ok, now we can set up RBFs features, as previously 
-    using mu_type = rl2::nuplet::from<double, car_wrapper::dim>; 
-    using rbf = rl2::functional::gaussian<mu_type, car, car_wrapper>;        
+    using gaussian_params_type = rl2::nuplet::from<double, car_wrapper::dim>; 
+    using rbf = rl2::functional::gaussian<gaussian_params_type, car, car_wrapper>;        
     using rbf_feature = rl2::features::rbfs<rbf, 3>;  // This is our feature type, with 3 rbfs.
     
-    mu_type sigmas {1., 1., 500., 10.}; // This is our std_dev in each component (cost, miles, power, brand).
+    gaussian_params_type sigmas {1., 1., 500., 10.}; // This is our std_dev in each component (cost, miles, power, brand).
     
     // This will be used (and thus shared) by all the rbf functions. We compute this once, here.
-    auto gammas_ptr = std::make_shared<mu_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
+    auto gammas_ptr = std::make_shared<gaussian_params_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
     
     rbf_feature phi {};
     phi.rbfs = std::make_shared<rbf_feature::rbfs_type>();
 
     // Let us use pour 3 cars as rbf centers.
     auto out_it = phi.rbfs->begin();
-    mu_type center;
+    gaussian_params_type center;
     for(const auto& c : {alices, bobs, mine}) {
       car_wrapper wrapper {c};
       std::copy(wrapper.begin(), wrapper.end(), center.begin()); 

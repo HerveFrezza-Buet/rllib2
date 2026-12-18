@@ -63,8 +63,8 @@ namespace rl2 {
 	  auto end() const { return sentinel; }
 	};
 
-	using mu_type = rl2::nuplet::from<double, wrapper::dim>;
-	using rbf = rl2::functional::gaussian<mu_type, S, wrapper>;
+	using gaussian_params_type = rl2::nuplet::from<double, wrapper::dim>;
+	using rbf = rl2::functional::gaussian<gaussian_params_type, S, wrapper>;
 
       } // namespace moutain_car
     } // namespace defs

@@ -23,14 +23,14 @@ namespace utils {
       auto [theta_min,     theta_max,     theta_sigma    ] = rbf::make_bounds(-.21, .21, nb_theta_bins);
       auto [theta_dot_min, theta_dot_max, theta_dot_sigma] = rbf::make_bounds( -5.,  5., nb_theta_dot_bins);
 
-      rl2::problem::defs::cartpole::mu_type sigmas {x_sigma, x_dot_sigma, theta_sigma, theta_dot_sigma};
-      auto gammas_ptr = std::make_shared<rl2::problem::defs::cartpole::mu_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
+      rl2::problem::defs::cartpole::gaussian_params_type sigmas {x_sigma, x_dot_sigma, theta_sigma, theta_dot_sigma};
+      auto gammas_ptr = std::make_shared<rl2::problem::defs::cartpole::gaussian_params_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
   
       s_feature phi {};
       phi.rbfs = std::make_shared<s_feature::rbfs_type>();
       auto rbf_out = phi.rbfs->begin();
   
-      rl2::problem::defs::cartpole::mu_type mu;
+      rl2::problem::defs::cartpole::gaussian_params_type mu;
       for(unsigned int i = 0; i < nb_x_bins; ++i) {
 	mu[0] = rl2::enumerable::utils::digitize::to_value(rl2::enumerable::index(i), x_min, x_max, nb_x_bins);
 	for(unsigned int j = 0; j < nb_x_dot_bins; ++j) {

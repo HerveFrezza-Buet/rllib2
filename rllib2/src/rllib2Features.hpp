@@ -53,7 +53,7 @@ namespace rl2 {
     template<concepts::nuplet MU, typename X, concepts::nuplet_wrapper<X> WRAPPER>
     requires (MU::dim == WRAPPER::dim)
       struct gaussian<MU, X, WRAPPER> {
-      using mu_type = MU;
+      using gaussian_params_type = MU;
       using x_type = X;
       using wrapper_type = WRAPPER;
       

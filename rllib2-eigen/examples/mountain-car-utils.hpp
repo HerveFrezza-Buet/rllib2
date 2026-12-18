@@ -17,14 +17,14 @@ namespace utils {
       auto [pos_min, pos_max, pos_sigma] = rbf::make_bounds(-1.2, 0.6, nb_pos_bins);
       auto [vel_min, vel_max, vel_sigma] = rbf::make_bounds(-0.07, 0.07, nb_vel_bins);
 
-      rl2::problem::defs::mountain_car::mu_type sigmas{pos_sigma, vel_sigma};
-      auto gammas_ptr = std::make_shared<rl2::problem::defs::mountain_car::mu_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
+      rl2::problem::defs::mountain_car::gaussian_params_type sigmas{pos_sigma, vel_sigma};
+      auto gammas_ptr = std::make_shared<rl2::problem::defs::mountain_car::gaussian_params_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
 
       s_feature phi{};
       phi.rbfs = std::make_shared<s_feature::rbfs_type>();
       auto rbf_out = phi.rbfs->begin();
 
-      rl2::problem::defs::mountain_car::mu_type mu;
+      rl2::problem::defs::mountain_car::gaussian_params_type mu;
       for (unsigned int i = 0; i < nb_pos_bins; ++i) {
 	mu[0] = rl2::enumerable::utils::digitize::to_value(rl2::enumerable::index(i), pos_min, pos_max,
 							   nb_pos_bins);
