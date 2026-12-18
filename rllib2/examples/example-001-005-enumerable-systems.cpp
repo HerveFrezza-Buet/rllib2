@@ -1,12 +1,6 @@
 #include <cmath>
 #include <cstddef>
-#include <numbers>
 #include <iostream>
-#include <iomanip>
-#include <sstream>
-#include <iomanip>
-#include <tuple>
-#include <ranges>
 #include <string>
 	
 
@@ -17,6 +11,8 @@
 // Let us consider a dynamical system made of 
 // single scalar 'x' as a state. The command 'a' is a scalar as well
 // (both are positive). At each step : x <- ALPHA*x + a
+
+// We display some transitions, using continous or discrete system.
 
 struct decay_system {
   using state_type       = double;

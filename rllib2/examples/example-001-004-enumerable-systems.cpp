@@ -2,9 +2,9 @@
 #include <cstddef>
 #include <numbers>
 #include <iostream>
-#include <sstream>
+//#include <sstream>
 #include <iomanip>
-#include <tuple>
+//#include <tuple>
 #include <ranges>
 	
 
@@ -14,8 +14,8 @@
 // observation a point position on the trigonometrical circle. The
 // command consists in setting the angle.
 
-// We will consider the continuous and discretized case.
-
+// We will consider the continuous and discretized case
+// and display continuous and matching discretized states/observations.
 namespace continuous {
   using interval = double; // This is supposed to be [-1., 1.]
   using angle    = double; // This is an angle in [0., 360.]
