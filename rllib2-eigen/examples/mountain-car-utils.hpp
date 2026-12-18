@@ -11,15 +11,14 @@ namespace utils {
     constexpr unsigned int nb_vel_bins = 4;
 
     // This is our feature type, with the appropriate number of basis functions.
-    using s_feature = rl2::features::rbfs<nb_pos_bins * nb_vel_bins, rl2::problem::defs::mountain_car::rbf>;
+    using s_feature = rl2::features::rbfs<rl2::problem::defs::mountain_car::rbf, nb_pos_bins * nb_vel_bins>;
 
     inline auto make_state_feature() {
       auto [pos_min, pos_max, pos_sigma] = rbf::make_bounds(-1.2, 0.6, nb_pos_bins);
       auto [vel_min, vel_max, vel_sigma] = rbf::make_bounds(-0.07, 0.07, nb_vel_bins);
 
       rl2::problem::defs::mountain_car::mu_type sigmas{pos_sigma, vel_sigma};
-      auto gammas_ptr = std::make_shared<rl2::problem::defs::mountain_car::mu_type>(
-										    rl2::functional::gaussian_gammas_of_sigmas(sigmas));
+      auto gammas_ptr = std::make_shared<rl2::problem::defs::mountain_car::mu_type>(rl2::functional::gaussian_gammas_of_sigmas(sigmas));
 
       s_feature phi{};
       phi.rbfs = std::make_shared<s_feature::rbfs_type>();

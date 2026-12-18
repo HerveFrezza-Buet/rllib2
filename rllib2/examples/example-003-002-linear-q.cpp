@@ -24,7 +24,7 @@ using S         = std::array<double,  2>;                                       
 using A         = rl2::enumerable::set<char, 4, A2char>;                                                // a in {'<', '=', '>', '?'}
 using mu_type   = rl2::nuplet::from<double, 2>;                                                         // This is the radial centers, it must be a nuplet.
 using rbf       = rl2::functional::gaussian<mu_type, S>;                                                // This is our RBF functions type.
-using S_feature = rl2::features::rbfs<nb_rbfs, rbf>;                                                    // This is our feature type for S.
+using S_feature = rl2::features::rbfs<rbf, nb_rbfs>;                                                    // This is our feature type for S.
 using params    = rl2::nuplet::from<double, rl2::linear::enumerable::action::q_dim_v<S, A, S_feature>>; // This is for theta... q_dim_v gives the appropriate parameter size.
 using Q         = rl2::linear::enumerable::action::q<params, S, A, S_feature>;                          // functions such as Q(s,a) = thetaT.[0...phi(s)...0]
 

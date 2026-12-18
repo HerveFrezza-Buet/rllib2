@@ -14,8 +14,8 @@ namespace utils {
     constexpr unsigned int nb_theta_dot_bins = 2;
 
     // This is our feature type, with the appropriate number of basis functions.
-    using s_feature = rl2::features::rbfs<nb_x_bins * nb_x_dot_bins * nb_theta_bins * nb_theta_dot_bins,
-					  rl2::problem::defs::cartpole::rbf>;
+    using s_feature = rl2::features::rbfs<rl2::problem::defs::cartpole::rbf,
+					  nb_x_bins * nb_x_dot_bins * nb_theta_bins * nb_theta_dot_bins>;
 
     inline auto make_state_feature() {
       auto [x_min,         x_max,         x_sigma        ] = rbf::make_bounds(-4.8, 4.8, nb_x_bins);

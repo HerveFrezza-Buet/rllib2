@@ -101,7 +101,7 @@ void test_polynomial() {
 void test_1d_gaussian() {
     std::cout << std::endl << std::string(10, '-') << std::endl << std::endl;
 
-    using rbf_feature = rl2::features::rbfs<3, rl2::functional::gaussian<double>>;
+    using rbf_feature = rl2::features::rbfs<rl2::functional::gaussian<double>, 3>;
     
     // Let us use a RBF with 3 Gaussians. The input is a scalar.
     rbf_feature phi {};
@@ -177,7 +177,7 @@ void test_nd_gaussian() {
     using pos_speed = std::array<double, 2>;                    // This is X x V, an std::array is used (see next for a non-range type).
     using mu_type = rl2::nuplet::from<double, 2>;               // This is the radial centers, it must be a nuplet.
     using rbf = rl2::functional::gaussian<mu_type, pos_speed>;  // This is our RBF functions type. 
-    using rbf_feature = rl2::features::rbfs<nb_rbfs, rbf>;      // This is our feature type.
+    using rbf_feature = rl2::features::rbfs<rbf, nb_rbfs>;      // This is our feature type.
     // Nota: nb_rbfs is used as a template parameter, this is why
     // previous constexpr definitions are mandatory.
     
@@ -228,7 +228,7 @@ void test_custom_gaussian() {
     // Ok, now we can set up RBFs features, as previously 
     using mu_type = rl2::nuplet::from<double, car_wrapper::dim>; 
     using rbf = rl2::functional::gaussian<mu_type, car, car_wrapper>;        
-    using rbf_feature = rl2::features::rbfs<3, rbf>;  // This is our feature type, with 3 rbfs.
+    using rbf_feature = rl2::features::rbfs<rbf, 3>;  // This is our feature type, with 3 rbfs.
     
     mu_type sigmas {1., 1., 500., 10.}; // This is our std_dev in each component (cost, miles, power, brand).
     

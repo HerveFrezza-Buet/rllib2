@@ -120,7 +120,7 @@ namespace rl2 {
       }
     };
     
-    template<unsigned int NB_RBFS, typename RBF>
+    template<typename RBF, unsigned int NB_RBFS>
     struct rbfs {
       constexpr static std::size_t nb_rbfs = NB_RBFS;
       constexpr static std::size_t dim = NB_RBFS + 1;
